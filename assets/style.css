@@ -2,7 +2,7 @@
    글꼴 Mona Sans(+한글 Pretendard) · 잉크 #0d0c22 · 핑크 #ea4c89 · 알약 단추 · 12px 썸네일 카드 · 통통 튀는 hover
    이전 디자인은 git 태그 design-v1-paper */
 :root {
-  --ink: #0d0c22; --ink-2: #3d3d4e; --muted: #6e6d7a; --faint: #9e9ea7;
+  --ink: #0d0c22; --ink-2: #3d3d4e; --muted: #6e6d7a; --faint: #74737e;
   --bg: #ffffff; --surface: #f3f3f4; --surface-2: #faf9fb; --line: #e7e7e9; --card: #ffffff;
   --pink: #ea4c89; --pink-d: #c32361; --pink-soft: #fde7f0; --pink-softer: #fef4f8;
   --term: #0d0c22; --term-ink: #ecebf0; --code-bg: #f3f3f4;
@@ -14,7 +14,7 @@
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --ink: #f3f2f7; --ink-2: #cfcdd9; --muted: #a09fae; --faint: #74738a;
+    --ink: #f3f2f7; --ink-2: #cfcdd9; --muted: #a09fae; --faint: #9a99ae;
     --bg: #0f0e1d; --surface: #1c1b2e; --surface-2: #161527; --line: #2b2a40; --card: #161527;
     --pink: #f06a9f; --pink-d: #ff8fb8; --pink-soft: #3a1d2c; --pink-softer: #24172a;
     --term: #07061a; --term-ink: #ecebf0; --code-bg: #24233a;
@@ -22,7 +22,7 @@
   }
 }
 :root[data-theme="dark"] {
-  --ink: #f3f2f7; --ink-2: #cfcdd9; --muted: #a09fae; --faint: #74738a;
+  --ink: #f3f2f7; --ink-2: #cfcdd9; --muted: #a09fae; --faint: #9a99ae;
   --bg: #0f0e1d; --surface: #1c1b2e; --surface-2: #161527; --line: #2b2a40; --card: #161527;
   --pink: #f06a9f; --pink-d: #ff8fb8; --pink-soft: #3a1d2c; --pink-softer: #24172a;
   --term: #07061a; --term-ink: #ecebf0; --code-bg: #24233a;

@@ -307,3 +307,91 @@ kbd { display: inline-block; padding: 0 .35em; border: 1.5px solid var(--ink-2);
 .credit { margin: 1rem 0; padding: .8rem 1rem; border: 2px solid var(--ink); border-radius: 10px; background: var(--card); font-size: .92rem; line-height: 1.7; }
 .credit p { margin: .2rem 0; }
 @media print { body::after { content: '© 2026 연수중학교 교사 최경수 · 선생님을 위한 클로드 코드 · 무단 복제·배포 금지 · https://is.gd/cc4teachers'; display: block; margin-top: 1.5rem; padding-top: .5rem; border-top: 1px solid #999; font-size: 10pt; color: #333; } }
+
+/* ---- 마스코트 Clawd (assets/clawd.js) ---- */
+.clawd { position: relative; display: inline-block; width: var(--s, 64px); aspect-ratio: 22 / 15; vertical-align: bottom; cursor: pointer; flex: none; -webkit-tap-highlight-color: transparent; }
+.clawd svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.clawd svg g, .clawd svg rect { transform-box: fill-box; }
+.clawd .ce-happy, .clawd .ce-closed { display: none; }
+.c-happy .ce-open, .c-cheer .ce-open, .c-jumping .ce-open, .c-sleep .ce-open { display: none; }
+.c-happy .ce-happy, .c-cheer .ce-happy, .c-jumping .ce-happy { display: inline; }
+.c-sleep .ce-closed { display: inline; }
+.c-jumping .ce-closed { display: none; }
+/* 말풍선 */
+.c-say { position: absolute; left: 50%; bottom: calc(100% + 8px); transform: translateX(-50%); white-space: nowrap; padding: 3px 10px; border: 2px solid var(--ink); border-radius: 12px; background: var(--card); color: var(--ink); font: 700 1rem/1.4 'Gaegu', 'Pretendard Variable', sans-serif; box-shadow: 2px 2px 0 var(--sh); pointer-events: none; z-index: 3; animation: c-pop .35s ease-out both; }
+.c-say::after { content: ''; position: absolute; left: 50%; top: 100%; width: 10px; height: 10px; background: var(--card); border: 2px solid var(--ink); border-top: 0; border-left: 0; transform: translate(-50%, -5px) rotate(45deg); }
+.clawd.right .c-say { left: auto; right: 0; transform: none; } .clawd.right .c-say::after { left: auto; right: 14px; }
+.clawd.left .c-say { left: 0; transform: none; } .clawd.left .c-say::after { left: 14px; }
+@keyframes c-pop { from { opacity: 0; translate: 0 6px; scale: .8; } to { opacity: 1; translate: 0 0; scale: 1; } }
+/* 공통: 숨쉬기 + 눈 깜빡 */
+.c-bob { animation: c-breathe 2.4s ease-in-out infinite; }
+@keyframes c-breathe { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-.4px); } }
+.c-eyes .ce-open { animation: c-blink 4.2s infinite; transform-origin: center; }
+@keyframes c-blink { 0%, 92%, 100% { transform: scaleY(1); } 95% { transform: scaleY(.1); } }
+/* 손 흔들기 */
+.c-wave .c-arm.r { animation: c-wave .5s ease-in-out infinite alternate; }
+@keyframes c-wave { from { transform: translate(0, 0); } to { transform: translate(.5px, -2.5px); } }
+/* 웃으며 폴짝 */
+.c-happy .c-all, .c-jumping .c-all { animation: c-jump .7s cubic-bezier(.3, .7, .4, 1) infinite; }
+@keyframes c-jump { 0%, 100% { transform: translateY(0) scale(1.06, .92); } 15% { transform: translateY(0) scale(1); } 45% { transform: translateY(-3.5px) scale(.97, 1.04); } 75% { transform: translateY(0) scale(1.04, .95); } }
+.c-jumping .c-all { animation-iteration-count: 3; }
+.c-spark rect { animation: c-twinkle 1s ease-in-out infinite alternate; transform-origin: center; }
+.c-spark rect:nth-child(2n) { animation-delay: .5s; }
+@keyframes c-twinkle { from { opacity: .2; transform: scale(.5) rotate(0); } to { opacity: 1; transform: scale(1.3) rotate(45deg); } }
+/* 만세 */
+.c-cheer .c-all { animation: c-jump .6s cubic-bezier(.3, .7, .4, 1) infinite; }
+.c-cheer .c-arm { animation: c-hooray .3s ease-in-out infinite alternate; }
+.c-cheer .c-arm.r { animation-delay: .15s; }
+@keyframes c-hooray { from { transform: translateY(-1px); } to { transform: translateY(-3.5px); } }
+/* 노트북 타자 */
+.c-work .c-arm { animation: c-type .22s steps(2) infinite; }
+.c-work .c-arm.r { animation-delay: .11s; }
+@keyframes c-type { 0% { transform: translateY(1.2px); } 100% { transform: translateY(2.2px); } }
+.c-work .c-arm { transform: translateY(1.5px); }
+.c-code rect { animation: c-codeline 1.6s steps(4) infinite; transform-origin: left center; }
+.c-code rect:nth-child(2) { animation-delay: .4s; } .c-code rect:nth-child(3) { animation-delay: .8s; }
+@keyframes c-codeline { 0% { transform: scaleX(.2); } 100% { transform: scaleX(1); } }
+.c-work .c-bob { animation-duration: 1.2s; }
+/* 갸웃 생각 */
+.c-think .c-all { animation: c-tilt 2.6s ease-in-out infinite; transform-origin: 50% 100%; }
+@keyframes c-tilt { 0%, 100% { transform: rotate(0); } 30%, 60% { transform: rotate(-7deg); } }
+.c-mark { position: absolute; right: -6%; top: -32%; font: 700 calc(var(--s) * .42)/1 'Do Hyeon', sans-serif; color: var(--teal); animation: c-float 1.6s ease-in-out infinite; }
+@keyframes c-float { 0%, 100% { transform: translateY(0); opacity: .6; } 50% { transform: translateY(-5px); opacity: 1; } }
+/* 걷기 */
+.c-walk .lg.a { animation: c-step .36s steps(2) infinite; }
+.c-walk .lg.b { animation: c-step .36s steps(2) infinite .18s; }
+@keyframes c-step { 0% { transform: translateY(0); } 100% { transform: translateY(-1px); } }
+.c-walk .c-bob { animation: c-breathe .36s ease-in-out infinite; }
+/* 쿨쿨 */
+.c-sleep .c-bob { animation-duration: 3.6s; }
+.c-z { position: absolute; right: -14%; top: -40%; font: 700 calc(var(--s) * .26)/1 'Gaegu', sans-serif; color: var(--ink-2); }
+.c-z i, .c-z b { font-style: normal; display: inline-block; animation: c-float 2.4s ease-in-out infinite; } .c-z i { animation-delay: .4s; } .c-z b { animation-delay: .8s; font-size: 1.3em; }
+
+/* 놓는 자리 */
+.head-mascot { display: flex; align-items: flex-end; gap: 14px; }
+.head .clawd { margin: 34px 4px 0 0; }
+.sticky .c-corner { position: absolute; right: 16px; bottom: 14px; }
+.duo .sticky { position: relative; }
+.dhead { position: relative; padding-right: 150px; }
+.dhead .clawd { position: absolute; right: 6px; bottom: 6px; }
+.allok .clawd { margin: 0 6px; }
+.sos > summary .clawd { vertical-align: middle; margin-right: 4px; }
+.foot { position: relative; }
+.c-track { position: absolute; left: 0; right: 0; top: -40px; height: 40px; pointer-events: none; overflow: visible; }
+.c-walker { position: absolute; bottom: 0; left: 0; pointer-events: auto; animation: c-walkx 26s linear infinite alternate; }
+.c-walker .clawd { animation: c-face 52s linear infinite; }
+@keyframes c-walkx { from { left: 2%; } to { left: calc(96% - var(--s, 56px)); } }
+@keyframes c-face { 0%, 49.99% { transform: scaleX(1); } 50%, 100% { transform: scaleX(-1); } }
+.c-walker .clawd .c-say { display: none; }
+#clawd-pop { position: fixed; left: 18px; bottom: -140px; z-index: 60; transition: bottom .35s cubic-bezier(.3, 1.4, .5, 1); pointer-events: none; }
+#clawd-pop.on { bottom: 22px; }
+#clawd-pop .c-say { left: 0; transform: none; } #clawd-pop .c-say::after { left: 22px; }
+@media (max-width: 640px) {
+  .dhead { padding-right: 0; } .dhead .clawd { position: static; margin-top: 8px; }
+  .head .clawd { --s: 88px !important; margin-top: 30px; }
+  .sticky .c-corner { position: static; display: inline-block; margin-top: 10px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .clawd *, .c-walker, .c-walker .clawd, #clawd-pop { animation: none !important; transition: none !important; }
+}
+@media print { .clawd, .c-track, #clawd-pop { display: none !important; } }

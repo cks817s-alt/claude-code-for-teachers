@@ -7,6 +7,7 @@
   const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const strip = (s) => String(s ?? '').replace(/<[^>]+>/g, ' ');
   const two = (n) => String(n).padStart(2, '0');
+  const CL = (p, o) => (window.CLAWD ? window.CLAWD(p, o) : '');
 
   // ── 저장(이 브라우저에만) ──
   const store = {
@@ -102,7 +103,7 @@
       <div><p class="who hand">선생님을 위한 · 나의 연수 노트 <span class="maker">만든 사람 · 연수중학교 교사 최경수</span></p>
         <h1><span class="hl">클로드 코드</span> 탐구 노트</h1>
         <p class="lead">말로 부탁하면 <b>내 컴퓨터에서 직접 파일을 만들고 고쳐 주는 AI 조수</b>, 클로드 코드를 한 칸씩 체크하며 익혀요.</p></div>
-      <div class="head-btns"><a class="nbtn" href="#/tools">🧰 설치물 한눈에</a><a class="nbtn" href="#/safety">🛡️ 안전 수칙</a></div>
+      <div class="head-mascot">${CL(a.pct >= 100 ? 'cheer' : 'wave', { say: a.pct >= 100 ? '모두 해냈어요!' : a.n ? '다시 왔군요! 이어서 해요' : '안녕하세요! 같이 해 봐요', size: 140, cls: 'left' })}<div class="head-btns"><a class="nbtn" href="#/tools">🧰 설치물 한눈에</a><a class="nbtn" href="#/safety">🛡️ 안전 수칙</a></div></div>
     </div>
 
     <div class="duo">
@@ -113,6 +114,7 @@
           <a class="nbtn teal bigbtn" href="#/card/${nc.id}">${a.n ? '▶ 이어서 하기' : '▶ 시작하기'}</a>`
           : '<b class="big">모든 카드를 마쳤어요! 🎉</b><p>필요할 때 진도표에서 다시 열어 보세요.</p>'}
         <div class="mypro"><span>내 진도</span>${bar(a.pct)}<b>${a.pct}%</b></div>
+        ${CL('work', { size: 150, cls: 'c-corner' })}
       </section>
       <section class="sticky p">
         <span class="hand">클로드 코드, 한마디로?</span>
@@ -172,7 +174,7 @@
   const SOS_CARDS = new Set(['a', 'b', 'p']);
   function sosBox(s) {
     const q = '나는 코딩을 모르는 교사야. 윈도우 11에서 클로드 코드 연수 사이트를 따라 하는 중이야.\n지금 단계: "' + s.t.replace(/<[^>]+>/g, '') + '"\n붙여 넣은 화면처럼 나왔는데, 무슨 뜻인지 쉽게 설명하고 내가 할 일을 하나씩 순서대로 알려 줘. 명령은 Windows 터미널(PowerShell)에 그대로 붙여 넣을 수 있게 써 줘.';
-    return `<details class="blk sos"><summary>🆘 막혔나요? <b>Claude 앱에 물어보세요</b> <small>열기 ▼</small></summary>
+    return `<details class="blk sos"><summary>${CL('think', { size: 40 })} 막혔나요? <b>Claude 앱에 물어보세요</b> <small>열기 ▼</small></summary>
       <ol><li>막힌 화면에서 <kbd>Win</kbd>+<kbd>Shift</kbd>+<kbd>S</kbd> → 터미널 창을 네모로 끌어 찍어요.</li>
       <li><a href="https://claude.ai" target="_blank" rel="noopener">claude.ai</a> 나 Claude 데스크톱 앱 입력창에 <kbd>Ctrl</kbd>+<kbd>V</kbd> 로 붙여 넣어요.</li>
       <li>아래 질문을 복사해 함께 보내요. 답대로 했는데도 안 되면 새 화면을 찍어 이어서 물어봐요.</li></ol>
@@ -238,13 +240,13 @@
     view.innerHTML = `<div class="detail">
       <div class="dtop"><a class="nbtn sm" href="#/">← 진도표로</a><div class="dpro"><span class="hand">이 카드</span>${bar(s.pct)}<b>${s.n} / ${s.total}</b></div></div>
       <header class="dhead"><p class="who hand">${esc(l.no)} ${esc(l.title)} · 카드 ${two(cardNo(c))}</p>
-        <h1><span class="hl">${esc(c.title)}</span></h1><p class="sub">${esc(c.desc)}</p></header>
+        <h1><span class="hl">${esc(c.title)}</span></h1><p class="sub">${esc(c.desc)}</p>${CL(s.full ? 'happy' : started ? 'work' : 'wave', { size: 120, cls: 'right', say: s.full ? '다 했어요!' : started ? '' : '이 카드, 같이 해요!' })}</header>
       ${why}
       ${c.intro ? `<p class="tip"><strong>📌 시작 전에</strong> ${c.intro}</p>` : ''}
       <section class="page steps-page">
         <div class="page-h"><h2>따라 하기</h2><span class="hand">${c.steps.length}단계 · 위에서부터 차례로</span></div>
         <ol class="steps">${steps}</ol>
-        ${s.full ? `<div class="allok"><span class="stamp big">참 잘했어요!</span><p>이 카드를 모두 마쳤어요. 만든 결과물은 작업 폴더에 그대로 남아 있어요.</p></div>` : ''}
+        ${s.full ? `<div class="allok">${CL('cheer', { size: 110 })}<span class="stamp big">참 잘했어요!</span><p>이 카드를 모두 마쳤어요. 만든 결과물은 작업 폴더에 그대로 남아 있어요.</p></div>` : ''}
       </section>
       <nav class="pager">${prevC ? `<a class="nbtn" href="#/card/${prevC.id}">← ${two(cardNo(prevC))}. ${esc(prevC.title)}</a>` : '<span></span>'}${nextC ? `<a class="nbtn${s.full ? ' teal' : ''}" href="#/card/${nextC.id}">${two(cardNo(nextC))}. ${esc(nextC.title)} →</a>` : ''}</nav>
     </div>`;
@@ -253,9 +255,9 @@
   }
 
   // ── 보조 화면 ──
-  const pageHead = (hand, title, lead) => `<div class="head"><div><p class="who hand">${hand}</p><h1><span class="hl">${title}</span></h1><p class="lead">${lead}</p></div><div class="head-btns"><a class="nbtn" href="#/">← 진도표로</a></div></div>`;
+  const pageHead = (hand, title, lead, pose, say) => `<div class="head"><div><p class="who hand">${hand}</p><h1><span class="hl">${title}</span></h1><p class="lead">${lead}</p></div><div class="head-mascot">${pose ? CL(pose, { size: 120, cls: 'left', say: say || '' }) : ''}<div class="head-btns"><a class="nbtn" href="#/">← 진도표로</a></div></div></div>`;
   function tools() {
-    view.innerHTML = `${pageHead('무엇을 왜 설치하나요?', '설치물 한눈에', '클로드 코드는 <b>솜씨 좋은 목수</b>, 아래 프로그램들은 목수가 쓰는 <b>공구</b>예요. 공구가 있어야 그 일을 대신해 줄 수 있어요. <b>필수는 맨 위 세 가지</b>뿐이고, 나머지는 그 카드를 하기 직전에 설치해도 돼요.')}
+    view.innerHTML = `${pageHead('무엇을 왜 설치하나요?', '설치물 한눈에', '클로드 코드는 <b>솜씨 좋은 목수</b>, 아래 프로그램들은 목수가 쓰는 <b>공구</b>예요. 공구가 있어야 그 일을 대신해 줄 수 있어요. <b>필수는 맨 위 세 가지</b>뿐이고, 나머지는 그 카드를 하기 직전에 설치해도 돼요.', 'work', '공구 챙기는 중!')}
       <section class="page"><div class="tgrid">
         ${window.TOOLS.map(([ic, n, like, use, when, href], i) => `<article class="tcard${i < 3 ? ' must' : ''}"><div class="tt"><span class="ti" aria-hidden="true">${ic}</span><h3>${esc(n)}</h3>${i < 3 ? '<span class="stamp sm">필수</span>' : ''}</div>
           <p class="tl"><span class="hand">쉽게 말하면</span> ${esc(like)}</p>
@@ -265,15 +267,15 @@
       <p class="tip"><strong>💡 설치할 때 공통으로</strong> 설치가 끝날 때마다 <strong>터미널을 닫았다 다시 열어야</strong> 새 프로그램이 인식돼요. 무엇이 설치됐는지 모르겠으면 클로드 코드에게 "git, node, gh, firebase 가 설치됐는지 표로 알려 줘"라고 물어보세요.</p>`;
   }
   function cheat() {
-    view.innerHTML = `${pageHead('노트북 옆에 두고 보는', '명령어 한눈에', '자주 쓰는 명령과 단축키만 모았어요. 인쇄해서 노트북 옆에 두어도 좋아요.')}
+    view.innerHTML = `${pageHead('노트북 옆에 두고 보는', '명령어 한눈에', '자주 쓰는 명령과 단축키만 모았어요. 인쇄해서 노트북 옆에 두어도 좋아요.', 'happy', '외우지 않아도 돼요')}
       <section class="page">${window.CHEATSHEET.map((g) => `<div class="sheet"><h2>${esc(g.group)}</h2>${g.rows.map(([c, d]) => `<div class="srow2"><code>${esc(c)}</code><span>${esc(d)}</span></div>`).join('')}</div>`).join('')}</section>`;
   }
   function faq() {
-    view.innerHTML = `${pageHead('당황하지 말고', '막혔을 때', '자주 막히는 곳과 해결 방법이에요. 여기 없으면 <b>오류 화면을 캡처해 클로드 코드에 Alt+V 로 붙여 넣고</b> "왜 이런지 쉽게 설명하고 고쳐 줘"라고 물어보세요.')}
+    view.innerHTML = `${pageHead('당황하지 말고', '막혔을 때', '자주 막히는 곳과 해결 방법이에요. 여기 없으면 <b>오류 화면을 캡처해 클로드 코드에 Alt+V 로 붙여 넣고</b> "왜 이런지 쉽게 설명하고 고쳐 줘"라고 물어보세요.', 'think', '음… 어디서 막혔지?')}
       <section class="page faq">${window.FAQ.map(([q, a]) => `<details><summary>${esc(q)}</summary><div>${a}</div></details>`).join('')}</section>`;
   }
   function safety() {
-    view.innerHTML = `${pageHead('시작하기 전에 꼭', '안전하게 쓰는 여섯 가지 약속', '클로드 코드는 내 컴퓨터의 파일을 직접 다룹니다. 시작하기 전에 꼭 읽어 주세요.')}
+    view.innerHTML = `${pageHead('시작하기 전에 꼭', '안전하게 쓰는 여섯 가지 약속', '클로드 코드는 내 컴퓨터의 파일을 직접 다룹니다. 시작하기 전에 꼭 읽어 주세요.', 'wave', '약속 지키기!')}
       <div class="safe">${window.SAFETY.map(([e, t, d], i) => `<div class="sticky ${['y', 'p', 'g', 'b', 'y', 'p'][i % 6]}"><span class="e" aria-hidden="true">${e}</span><b>${esc(t)}</b><p>${esc(d)}</p></div>`).join('')}</div>`;
   }
 
@@ -302,6 +304,7 @@
     const nx = nextStep(c);
     const open = card(c.id, nx ? nx.id : null);
     toast(nx ? '잘했어요! 다음 단계가 열렸어요' : stats(c).full ? '이 카드를 모두 마쳤어요 🎉' : '체크했어요');
+    if (window.clawdPop) window.clawdPop(stats(c).full ? '카드 완료! 최고예요 🎉' : ['잘했어요!', '한 칸 더 왔어요!', '멋져요 👍', '좋아요, 다음!'][Math.floor(Math.random() * 4)], stats(c).full ? 'cheer' : 'happy');
     const t = document.getElementById('s-' + (open || stepId)) || document.querySelector('.allok');
     if (t) t.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }

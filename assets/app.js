@@ -77,7 +77,7 @@
     };
   });
   const POPULAR = ['설치', 'Git', 'GitHub', 'QR', 'Gemini', '실시간', '채점', '피드백', '보고서', '되돌리기'];
-  const ui = { tab: store.get('cct-tab2', ''), q: '' };
+  const ui = { tab: store.get('cct-tab2', ''), q: '', subj: store.get('cct-subj', '') };
 
   // ══════════ 처음 화면: 지금 할 차례 + 진도표 ══════════
   function rowHtml(c, nowId) {
@@ -103,7 +103,7 @@
       <div><p class="who hand">선생님을 위한 · 나의 연수 노트 <span class="maker">만든 사람 · 연수중학교 교사 최경수</span></p>
         <h1><span class="hl">클로드 코드</span> 탐구 노트</h1>
         <p class="lead">말로 부탁하면 <b>내 컴퓨터에서 직접 파일을 만들고 고쳐 주는 AI 조수</b>, 클로드 코드를 한 칸씩 체크하며 익혀요.</p></div>
-      <div class="head-mascot">${CL(a.pct >= 100 ? 'cheer' : 'wave', { say: a.pct >= 100 ? '모두 해냈어요!' : a.n ? '다시 왔군요! 이어서 해요' : '안녕하세요! 같이 해 봐요', size: 140, cls: 'left' })}<div class="head-btns"><a class="nbtn" href="#/tools">🧰 설치물 한눈에</a><a class="nbtn" href="#/safety">🛡️ 안전 수칙</a></div></div>
+      <div class="head-mascot">${CL(a.pct >= 100 ? 'cheer' : 'wave', { say: a.pct >= 100 ? '모두 해냈어요!' : a.n ? '다시 왔군요! 이어서 해요' : '안녕하세요! 같이 해 봐요', size: 140, cls: 'left' })}<div class="head-btns"><a class="nbtn" href="#/subjects">📚 교과별 활용</a><a class="nbtn" href="#/tools">🧰 설치물 한눈에</a><a class="nbtn" href="#/safety">🛡️ 안전 수칙</a></div></div>
     </div>
 
     <div class="duo">
@@ -274,6 +274,35 @@
     view.innerHTML = `${pageHead('당황하지 말고', '막혔을 때', '자주 막히는 곳과 해결 방법이에요. 여기 없으면 <b>오류 화면을 캡처해 클로드 코드에 Alt+V 로 붙여 넣고</b> "왜 이런지 쉽게 설명하고 고쳐 줘"라고 물어보세요.', 'think', '음… 어디서 막혔지?')}
       <section class="page faq">${window.FAQ.map(([q, a]) => `<details><summary>${esc(q)}</summary><div>${a}</div></details>`).join('')}</section>`;
   }
+  function subjects(sel) {
+    const S = window.SUBJECTS || [], CASES = window.MY_CASES || [];
+    const cur = S.find((x) => x.id === sel) || S.find((x) => x.id === ui.subj) || S[0];
+    ui.subj = cur.id; store.set('cct-subj', cur.id); COPY.length = 0;
+    const caseById = Object.fromEntries(CASES.map((c) => [c[0], c]));
+    const cardLink = (id) => { const c = CARDS.find((x) => x.id === id); return c ? `<a class="nbtn sm" href="#/card/${id}">${two(cardNo(c))}. ${esc(c.title)} →</a>` : ''; };
+    const caseCard = (c) => `<article class="case" id="case-${c[0]}"><div class="case-h"><span class="ci" aria-hidden="true">${c[1]}</span><div><h3>${esc(c[2])}</h3><span class="ctag">${esc(c[3])}</span></div></div>
+        <p>${c[4]}</p><p class="ask"><span class="hand">이렇게 부탁했어요</span> ${esc(c[5])}</p><p class="learn">💡 ${c[6]}</p></article>`;
+    view.innerHTML = `${pageHead('우리 교과에서는?', '교과별 활용 아이디어', '클로드 코드를 <b>왜</b> 쓰면 좋은지, <b>어떻게</b> 시작하는지, 그리고 <b>국어부터 기술·가정까지</b> 수업과 업무에서 쓸 수 있는 예시를 모았어요. 요청은 복사해서 클로드 코드에 그대로 붙여 넣어 보세요.', 'think', '우리 교과는 뭘 만들까?')}
+      <h2 class="sec-h"><span class="hl">왜</span> 써야 하나요?</h2>
+      <div class="why4">${(window.WHY_USE || []).map(([e, t, d], i) => `<div class="sticky ${['y', 'g', 'b', 'p'][i % 4]}"><span class="e" aria-hidden="true">${e}</span><b>${esc(t)}</b><p>${d}</p></div>`).join('')}</div>
+      <h2 class="sec-h"><span class="hl">어떻게</span> 시작하나요?</h2>
+      <ol class="how5">${(window.HOW_USE || []).map(([t, d]) => `<li><b>${t}</b><p>${d}</p></li>`).join('')}</ol>
+      <h2 class="sec-h" id="subj"><span class="hl">교과별</span> 예시</h2>
+      <div class="subj-tabs" role="tablist" aria-label="교과 고르기">${S.map((x) => `<button type="button" role="tab" data-subj="${x.id}" aria-selected="${x.id === cur.id}"><span aria-hidden="true">${x.icon}</span> ${esc(x.name)}</button>`).join('')}</div>
+      <section class="page subj" aria-live="polite">
+        <div class="subj-h"><span class="si" aria-hidden="true">${cur.icon}</span><div><h2>${esc(cur.name)}</h2><p class="hand">${esc(cur.line)}</p></div></div>
+        <div class="subj2">
+          <div class="col"><h3>🧑‍🏫 수업에서</h3><ul>${cur.cls.map(([t, d]) => `<li><b>${esc(t)}</b><span>${esc(d)}</span></li>`).join('')}</ul></div>
+          <div class="col"><h3>🗂️ 업무에서</h3><ul>${cur.work.map(([t, d]) => `<li><b>${esc(t)}</b><span>${esc(d)}</span></li>`).join('')}</ul></div>
+        </div>
+        <div class="blk prompt"><div class="lab"><span>💬 바로 써 보는 요청 <small>○○ 와 학년·단원은 내 것으로 바꾸기</small></span>${cpBtn(cur.prompt, '요청 복사')}</div><pre>${esc(cur.prompt)}</pre></div>
+        <div class="subj-foot"><div><span class="hand">따라 해 볼 카드</span><div class="links">${cur.cards.map(cardLink).join('')}</div></div>
+          ${cur.cases.length ? `<div><span class="hand">실제로 만들어 본 비슷한 사례</span><div class="links">${cur.cases.filter((k) => caseById[k]).map((k) => `<a class="chip" href="#/subjects/${cur.id}/${k}">${caseById[k][1]} ${esc(caseById[k][2])}</a>`).join('')}</div></div>` : ''}</div>
+      </section>
+      <h2 class="sec-h" id="cases"><span class="hl">실제로</span> 만들어 본 사례 <small>이 사이트를 만든 역사 교사가 클로드 코드와 함께 만든 것들</small></h2>
+      <div class="cases">${CASES.map(caseCard).join('')}</div>
+      <div class="tip"><strong>⚠️ 쓰기 전에 꼭</strong> 학생 <b>이름·번호·연락처</b>는 넣지 않거나 지우고 맡겨요. 교과서·사료·통계는 <b>사실인지 확인</b>하고, 그림·음악은 <b>저작권</b>이 괜찮은 것만 써요. 평가와 기록(세특 등)은 AI 초안을 <b>교사가 다시 써서</b> 완성해요. (안전 수칙 페이지 참고)</div>`;
+  }
   function safety() {
     view.innerHTML = `${pageHead('시작하기 전에 꼭', '안전하게 쓰는 여섯 가지 약속', '클로드 코드는 내 컴퓨터의 파일을 직접 다룹니다. 시작하기 전에 꼭 읽어 주세요.', 'wave', '약속 지키기!')}
       <div class="safe">${window.SAFETY.map(([e, t, d], i) => `<div class="sticky ${['y', 'p', 'g', 'b', 'y', 'p'][i % 6]}"><span class="e" aria-hidden="true">${e}</span><b>${esc(t)}</b><p>${esc(d)}</p></div>`).join('')}</div>`;
@@ -291,6 +320,7 @@
     else if (p === 'cheat') cheat();
     else if (p === 'faq') faq();
     else if (p === 'safety') safety();
+    else if (p === 'subjects') { subjects(id); const ce = st && document.getElementById('case-' + st); if (ce) { ce.scrollIntoView({ block: 'center' }); ce.classList.add('flash'); setTimeout(() => ce.classList.remove('flash'), 1800); return; } }
     else home();
     const tgt = p === 'card' && st && focus && document.getElementById('s-' + focus);
     if (tgt) tgt.scrollIntoView({ block: 'start' }); else window.scrollTo(0, 0);
@@ -323,6 +353,8 @@
     if (ck) { finishStep(ck.dataset.check); return; }
     const un = e.target.closest('[data-undo]');
     if (un) { setDone(un.dataset.undo, false); card(view.dataset.card, un.dataset.undo); toast('끝내기를 취소했어요'); return; }
+    const sj = e.target.closest('[data-subj]');
+    if (sj) { history.replaceState(null, '', '#/subjects/' + sj.dataset.subj); subjects(sj.dataset.subj); const t = document.querySelector('.subj-tabs'); if (t) t.scrollIntoView({ block: 'start', behavior: 'smooth' }); document.querySelector('.subj-tabs [aria-selected="true"]')?.scrollIntoView({ inline: 'center', block: 'nearest' }); return; }
     const tab = e.target.closest('[data-tab]');
     if (tab) { ui.tab = tab.dataset.tab; store.set('cct-tab2', ui.tab); home(); document.getElementById('cards').scrollIntoView({ block: 'start' }); return; }
     const pq = e.target.closest('.pop [data-q]');

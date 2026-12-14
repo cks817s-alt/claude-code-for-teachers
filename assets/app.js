@@ -1,5 +1,6 @@
 (function () {
   'use strict';
+  if (window.__CCT_BLOCKED) return;
   // v4 "연수 노트" (2026-12-14) — 역사 탐구 노트 디자인을 바탕으로 한 진도표 + 세로 체크리스트
   const LEVELS = window.LEVELS, CARDS = window.CARDS, GUIDE = window.GUIDE || {}, LIKE = window.LIKE || {};
   const view = document.getElementById('view');
@@ -98,7 +99,7 @@
     const lv = ui.tab === 'all' ? null : levelOf(curLv);
     view.innerHTML = `
     <div class="head">
-      <div><p class="who hand">선생님을 위한 · 나의 연수 노트</p>
+      <div><p class="who hand">선생님을 위한 · 나의 연수 노트 <span class="maker">만든 사람 · 연수중학교 교사 최경수</span></p>
         <h1><span class="hl">클로드 코드</span> 탐구 노트</h1>
         <p class="lead">말로 부탁하면 <b>내 컴퓨터에서 직접 파일을 만들고 고쳐 주는 AI 조수</b>, 클로드 코드를 한 칸씩 체크하며 익혀요.</p></div>
       <div class="head-btns"><a class="nbtn" href="#/tools">🧰 설치물 한눈에</a><a class="nbtn" href="#/safety">🛡️ 안전 수칙</a></div>

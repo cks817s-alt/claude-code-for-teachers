@@ -301,3 +301,9 @@ details.blk.sos > summary { border: 0; cursor: pointer; padding: .55rem 0; font-
 kbd { display: inline-block; padding: 0 .35em; border: 1.5px solid var(--ink-2); border-bottom-width: 3px; border-radius: 5px; background: var(--card); font-size: .85em; line-height: 1.5; color: var(--ink); }
 .sos-note { margin: .8rem 0 0; padding: .6rem .8rem; border: 2px dashed var(--red); border-radius: 8px; line-height: 1.6; }
 @media print { .sos { display: none; } .shot { break-inside: avoid; } }
+
+/* ---- 제작자 · 저작권 ---- */
+.maker { display: inline-block; margin-left: .5rem; padding: 0 .55rem; border: 1.5px solid var(--ink); border-radius: 999px; font-family: 'Pretendard Variable', Pretendard, sans-serif; font-size: .78rem; font-weight: 600; vertical-align: middle; background: var(--card); }
+.credit { margin: 1rem 0; padding: .8rem 1rem; border: 2px solid var(--ink); border-radius: 10px; background: var(--card); font-size: .92rem; line-height: 1.7; }
+.credit p { margin: .2rem 0; }
+@media print { body::after { content: '© 2026 연수중학교 교사 최경수 · 선생님을 위한 클로드 코드 · 무단 복제·배포 금지 · https://is.gd/cc4teachers'; display: block; margin-top: 1.5rem; padding-top: .5rem; border-top: 1px solid #999; font-size: 10pt; color: #333; } }

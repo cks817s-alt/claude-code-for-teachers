@@ -442,3 +442,6 @@ kbd { display: inline-block; padding: 0 .35em; border: 1.5px solid var(--ink-2);
 @media (max-width: 760px) { .subj2 { grid-template-columns: 1fr; } .subj-tabs { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 8px; scrollbar-width: none; } .subj-tabs button { flex: none; } }
 @media print { .subj-tabs { display: none; } }
 .subj-tabs, .case { scroll-margin-top: 150px; }
+.case .see { align-self: flex-start; margin-top: auto; }
+.case .nbtn.teal.see { color: #fff; background: #0A6E6A; }
+.case .nolink { margin-top: auto; font-size: .88rem; color: var(--ink-2); }

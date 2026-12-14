@@ -118,6 +118,7 @@
         <p><b>💬 Claude 대화창</b>은 전화로 묻는 <b>상담 선생님</b>이에요. 답은 알려 주지만 파일 만들기·올리기는 내가 해요.</p>
         <p><b>🤖 클로드 코드</b>는 내 교무실에 와 앉은 <b>조수</b>예요. "이 자료로 퀴즈 만들어서 학생 주소까지 만들어 줘" 하면 직접 만들고, 고치고, 올려요.</p>
         <div class="steps3"><span><b>①</b> 카드를 열고 <b>왜 하는지</b> 읽기</span><span><b>②</b> 지금 단계의 할 일을 <b>한 줄씩 체크</b></span><span><b>③</b> 다 되면 <b>[이 단계 끝]</b></span></div>
+        <p class="sos-note">🆘 <b>막히면?</b> 막힌 화면을 <b>Win+Shift+S</b> 로 찍어 <a href="https://claude.ai" target="_blank" rel="noopener">Claude 앱(claude.ai)</a>에 붙여 넣고 물어보세요. 단계마다 쓸 질문이 준비돼 있어요.</p>
       </section>
     </div>
 
@@ -167,6 +168,16 @@
   }
 
   // ══════════ 카드 화면: 세로 체크리스트 ══════════
+  const SOS_CARDS = new Set(['a', 'b', 'p']);
+  function sosBox(s) {
+    const q = '나는 코딩을 모르는 교사야. 윈도우 11에서 클로드 코드 연수 사이트를 따라 하는 중이야.\n지금 단계: "' + s.t.replace(/<[^>]+>/g, '') + '"\n붙여 넣은 화면처럼 나왔는데, 무슨 뜻인지 쉽게 설명하고 내가 할 일을 하나씩 순서대로 알려 줘. 명령은 Windows 터미널(PowerShell)에 그대로 붙여 넣을 수 있게 써 줘.';
+    return `<details class="blk sos"><summary>🆘 막혔나요? <b>Claude 앱에 물어보세요</b> <small>열기 ▼</small></summary>
+      <ol><li>막힌 화면에서 <kbd>Win</kbd>+<kbd>Shift</kbd>+<kbd>S</kbd> → 터미널 창을 네모로 끌어 찍어요.</li>
+      <li><a href="https://claude.ai" target="_blank" rel="noopener">claude.ai</a> 나 Claude 데스크톱 앱 입력창에 <kbd>Ctrl</kbd>+<kbd>V</kbd> 로 붙여 넣어요.</li>
+      <li>아래 질문을 복사해 함께 보내요. 답대로 했는데도 안 되면 새 화면을 찍어 이어서 물어봐요.</li></ol>
+      <div class="prompt"><div class="lab"><span>💬 Claude 앱에 보낼 질문</span>${cpBtn(q, '질문 복사')}</div><pre>${esc(q)}</pre></div>
+      <p class="sm">⚠️ API 키·비밀번호·학생 이름이 보이는 화면은 가리고 찍어요.</p></details>`;
+  }
   function stepBody(s) {
     let b = '';
     if (LIKE[s.id]) b += `<div class="like"><span class="hand">쉽게 말하면</span><p>${LIKE[s.id]}</p></div>`;
@@ -174,11 +185,14 @@
       const got = sub[s.id] || [];
       b += `<p class="todo-h">할 일 <small>한 줄씩 하고 □ 를 눌러 체크해요</small></p><ul class="todo">${s.how.map((x, i) => `<li><label><input type="checkbox" data-sub="${s.id}" data-i="${i}" ${got.includes(i) || isDone(s.id) ? 'checked' : ''}><span>${x}</span></label></li>`).join('')}</ul>`;
     }
+    const sh = (window.SHOTS || {})[s.id];
+    if (sh) b += `<div class="blk shots"><div class="lab">🖼️ 실제 화면은 이렇게 보여요 <small>그림을 누르면 크게 보여요</small></div><div class="shotgrid">${sh.map(([f, cap]) => `<figure class="shot"><a href="assets/img/${f}" target="_blank" rel="noopener"><img src="assets/img/${f}" alt="${esc(cap.replace(/<[^>]+>/g, ''))}" loading="lazy"></a><figcaption>${cap}</figcaption></figure>`).join('')}</div>`;
     if (s.cmd) b += `<div class="blk"><div class="lab">💻 터미널에 붙여 넣기 <small>[복사] → 터미널에 붙여 넣기 → Enter</small></div><div class="term">${s.cmd.map((c) => `<div class="trow"><pre>${esc(c)}</pre>${cpBtn(c)}</div>`).join('')}</div></div>`;
     if (s.slash) b += `<div class="blk"><div class="lab">⌨️ 클로드 코드 입력창에서 <small>[복사] → 입력창에 붙여 넣기 → Enter</small></div><div class="slash">${s.slash.map(([c, d]) => `<div class="srow"><span class="d">${esc(d)}</span><code>${esc(c)}</code>${/^(\/|!|@)/.test(c) || c.length > 20 ? cpBtn(c) : ''}</div>`).join('')}</div></div>`;
     if (s.prompt) b += `<div class="blk prompt"><div class="lab"><span>💬 클로드에게 보낼 요청 <small>○○ 는 내 것으로 바꾸기</small></span>${cpBtn(s.prompt, '요청 복사')}</div><pre>${esc(s.prompt)}</pre></div>`;
     if (s.code) b += s.code.map(([l, t]) => `<div class="blk codebox"><div class="lab"><span>📋 ${esc(l)}</span>${cpBtn(t)}</div><pre>${esc(t)}</pre></div>`).join('');
     if (s.memo !== undefined) b += `<div class="blk memo"><label class="lab" for="memo-${s.id}">📝 내 메모 <small>이 브라우저에만 저장돼요</small></label><textarea id="memo-${s.id}" data-memo="${s.id}" rows="${Math.max(4, s.memo.split('\n').length + 1)}">${esc(memo[s.id] ?? s.memo)}</textarea></div>`;
+    if (s.id !== 'a-6' && (s.cmd || s.slash || SOS_CARDS.has(s.id.split('-')[0]))) b += sosBox(s);
     if (s.tip) b += `<div class="blk tipbox"><b>💡 알아 두기</b> ${s.tip}</div>`;
     if (s.links) b += `<div class="blk links">${s.links.map((l) => `<a class="nbtn sm" href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)} ↗</a>`).join('')}</div>`;
     const d = isDone(s.id);

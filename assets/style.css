@@ -280,3 +280,24 @@ mark { background: var(--hl); color: #1C1C1C; border-radius: 3px; }
   .top, .foot, .pager, .finish-row, .cp, .dtop { display: none !important; }
   .st details { border: 1px solid #999; } .st details > .sb { display: block !important; }
 }
+
+/* ---- v4.1 실제 화면 캡처 · 막혔을 때 Claude 앱에 묻기 ---- */
+.shots .lab { margin-bottom: .5rem; }
+.shotgrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1rem; align-items: start; }
+.shot { margin: 0; }
+.shot a { display: block; border: 2px solid var(--ink); border-radius: 8px; overflow: hidden; box-shadow: 3px 3px 0 var(--sh); background: #0c0c0c; }
+.shot img { display: block; width: 100%; height: auto; }
+.shot a:hover { transform: translate(-1px, -1px); box-shadow: 4px 4px 0 var(--sh); }
+.shot figcaption { margin-top: .45rem; font-size: .95em; line-height: 1.55; }
+details.blk.sos { border: 2px dashed var(--red); border-radius: 10px; background: color-mix(in srgb, var(--red) 7%, var(--card)); padding: .2rem .9rem; }
+details.blk.sos > summary { border: 0; cursor: pointer; padding: .55rem 0; font-size: 1.02em; list-style: none; }
+.sos summary::-webkit-details-marker { display: none; }
+.sos summary b { color: var(--red); }
+.sos summary small { color: var(--ink-2); margin-left: .3rem; }
+.sos[open] summary small { display: none; }
+.sos ol { margin: .2rem 0 .7rem 1.2rem; padding: 0; line-height: 1.7; }
+.sos .prompt pre { white-space: pre-wrap; }
+.sos .sm { font-size: .9em; color: var(--ink-2); margin: .5rem 0 .7rem; }
+kbd { display: inline-block; padding: 0 .35em; border: 1.5px solid var(--ink-2); border-bottom-width: 3px; border-radius: 5px; background: var(--card); font-size: .85em; line-height: 1.5; color: var(--ink); }
+.sos-note { margin: .8rem 0 0; padding: .6rem .8rem; border: 2px dashed var(--red); border-radius: 8px; line-height: 1.6; }
+@media print { .sos { display: none; } .shot { break-inside: avoid; } }

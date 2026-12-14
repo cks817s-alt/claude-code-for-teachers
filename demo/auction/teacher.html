@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>역사 문장 경매 · 교사</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand"><span class="gavel">⚖</span>역사 문장 경매</div>
+  <div class="sub" id="tb-title">교사 화면</div>
+  <div class="grow"></div>
+  <span class="code-pill hide" id="tb-code"></span>
+  <button class="btn sm ghost hide" id="tb-new">새 경매</button>
+</header>
+
+<!-- 1. 설정 -->
+<main class="setup" id="v-setup">
+  <div class="mode-tabs" id="mode-tabs">
+    <button class="sel" data-mode="judge"><b>① 옳은 문장 경매</b><small>문장이 옳은지 판단해 입찰하고, 근거를 쓰거나 바로잡습니다.</small></button>
+    <button data-mode="order"><b>② 순서 경매 <span class="tag pending">새 유형</span></b><small>사건 흐름 문장 카드를 사고팔아 순서대로 먼저 완성하는 모둠이 이깁니다.</small></button>
+  </div>
+  <h1>오늘의 문장 세트 고르기</h1>
+  <p class="muted" id="mode-desc">모둠은 예산을 받아 "옳다"고 판단한 문장에 입찰합니다. 낙찰받은 모둠은 근거를 쓰고, 틀린 문장을 샀다면 바로잡습니다.</p>
+  <div class="set-cards" id="set-cards"></div>
+
+  <div class="card" id="custom-box" style="display:none">
+    <b>직접 입력</b>
+    <p class="muted only-order" style="margin:4px 0 8px">사건이 일어난 <b>순서대로</b> 한 줄에 한 문장씩 <code>문장 | 교과서 쪽 | 해설</code> 형식으로 씁니다. 쪽과 해설은 빼도 됩니다. 4~10문장을 권합니다.</p>
+    <p class="muted only-judge" style="margin:4px 0 8px">한 줄에 한 문장씩 <code>O | 문장 | 해설 | 교과서 쪽</code> 형식으로 씁니다. 틀린 문장은 맨 앞을 <code>X</code>로 씁니다.</p>
+    <textarea id="custom-text" style="min-height:160px" placeholder="O | 1947년 미국의 트루먼 대통령은 공산주의 세력의 확산을 막겠다고 선언하였다. | 트루먼 독트린 | 217&#10;X | 마셜 계획은 소련이 동유럽을 도운 계획이다. | 미국이 서유럽을 도운 계획이다. | 217"></textarea>
+    <div class="row" style="margin-top:8px"><button class="btn sm" id="custom-apply">문장 목록으로 불러오기</button><span class="muted" id="custom-msg"></span></div>
+  </div>
+
+  <div class="card" style="margin-top:14px">
+    <div class="row" style="justify-content:space-between">
+      <b id="q-count">문장</b>
+      <div class="row"><button class="btn sm ghost" id="q-all">모두 선택</button><button class="btn sm ghost" id="q-none">모두 해제</button></div>
+    </div>
+    <p class="muted only-order" style="margin:4px 0 0;font-size:14px">교사 화면에만 정답 순서가 보입니다. 학생 화면의 카드는 무작위 순서로 나옵니다. 문장을 빼면 남은 문장끼리 순서를 맞춥니다.</p>
+    <p class="muted only-judge" style="margin:4px 0 0;font-size:14px">교사 화면에만 정답(O/X)이 보입니다. 수업 시간에 맞게 문장 수를 줄이세요. 한 문장에 약 1분 30초가 걸립니다.</p>
+    <div class="q-list" id="q-list"></div>
+  </div>
+
+  <div class="card" style="margin-top:14px">
+    <b>경매 규칙</b>
+    <div class="settings" style="margin-top:8px">
+      <label class="field"><span>학년</span><select id="s-grade"><option value="2">2학년 (역사①, 1~28번)</option><option value="3">3학년 (역사②, 1~23번)</option></select></label>
+      <label class="field"><span>반</span><select id="s-cls"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label>
+      <label class="field"><span>모둠 수</span><select id="s-teams"><option>4</option><option>5</option><option selected>6</option><option>7</option><option>8</option></select></label>
+      <label class="field only-judge"><span>모둠 예산</span><select id="s-budget"><option value="500">500냥</option><option value="1000" selected>1,000냥</option><option value="1500">1,500냥</option></select></label>
+      <label class="field only-judge"><span>입찰 단위</span><select id="s-step"><option value="10">10냥</option><option value="50" selected>50냥</option><option value="100">100냥</option></select></label>
+      <label class="field"><span>입찰 시간</span><select id="s-sec"><option value="10">10초</option><option value="15" selected>15초</option><option value="20">20초</option><option value="30">30초</option></select></label>
+      <label class="field only-judge"><span>정답 공개</span><select id="s-reveal"><option value="each" selected>문장마다 바로</option><option value="end">마지막에 한꺼번에</option></select></label>
+      <label class="field only-order"><span>모둠 예산</span><select id="o-budget"><option value="50000">5만 원</option><option value="100000" selected>10만 원</option><option value="150000">15만 원</option></select></label>
+      <label class="field only-order"><span>시작 가격</span><select id="o-min"><option value="1000">1,000원</option><option value="5000" selected>5,000원</option><option value="10000">10,000원</option></select></label>
+      <label class="field only-order"><span>올리는 단위</span><select id="o-step"><option value="1000">1,000원</option><option value="5000" selected>5,000원</option><option value="10000">10,000원</option></select></label>
+      <label class="field only-order"><span>틀렸을 때 다시 내기</span><select id="o-retry"><option value="10">10초 뒤</option><option value="20" selected>20초 뒤</option><option value="40">40초 뒤</option></select></label>
+    </div>
+    <p class="rules only-order">모둠마다 문장 카드를 섞어 나눠 줍니다(같은 문장이 2장 이상인 모둠도, 없는 문장도 있음). 차례가 된 모둠은 <b>겹치는 카드 1장</b>을 내놓고, 다른 모둠이 입찰합니다. 산 모둠이 판 모둠에게 돈을 냅니다.<br>모든 문장을 모은 모둠은 휴대폰에서 순서대로 배열해 제출합니다. <b>가장 먼저 순서를 맞게 완성한 모둠이 1위</b>, 다음은 모은 문장 수, 남은 돈 순입니다. 마감 3초 안에 입찰이 들어오면 3초가 연장됩니다.</p>
+    <p class="rules only-judge">점수: 옳은 문장 낙찰 +10점 · 그 근거 승인 +5점 · 틀린 문장 낙찰 0점 · 바로잡기 승인 +5점 · 동점이면 남은 냥이 많은 모둠이 앞섭니다.<br>마감 3초 안에 입찰이 들어오면 3초가 연장됩니다.</p>
+  </div>
+
+  <div class="row" style="margin-top:18px;justify-content:flex-end">
+    <button class="btn primary big" id="create">경매장 열기</button>
+  </div>
+</main>
+
+<!-- 2. 진행 -->
+<div class="t-wrap hide" id="v-run">
+  <section class="stage">
+    <div class="stage-card" id="stage"></div>
+    <div class="controls" id="controls"></div>
+  </section>
+  <aside class="side">
+    <div class="card board">
+      <h3>모둠 순위</h3>
+      <div id="board"></div>
+      <div class="rules" id="board-rules">옳은 문장 +10 · 근거 승인 +5 · 바로잡기 승인 +5</div>
+    </div>
+    <div class="card">
+      <h3 style="margin:0 0 4px;font-size:18px">접속 현황 <span class="tag ok" id="att-count">0명</span></h3>
+      <div class="muted" style="font-size:13px" id="att-class"></div>
+      <div class="att-grid" id="att"></div>
+      <div class="rules">번호를 누르면 그 학생의 접속을 해제합니다. 번호를 잘못 고른 학생이 다시 들어올 때 쓰세요.</div>
+    </div>
+    <div class="card review">
+      <h3><span id="rv-title">근거 검토</span> <span class="tag pending" id="rv-count">0</span></h3>
+      <div id="review"><p class="muted" style="margin:0">낙찰받은 모둠이 근거를 보내면 여기에 나타납니다.</p></div>
+    </div>
+  </aside>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+<script src="js/firebase-config.js"></script>
+<script src="js/store.js"></script>
+<script src="js/common.js"></script>
+<script src="js/sets.js"></script>
+<script src="js/teacher.js"></script>
+</body>
+</html>

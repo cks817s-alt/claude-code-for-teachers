@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>역사 문장 경매 · 모둠</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="s-head">
+  <div class="team" id="h-team"><span class="brand"><span class="gavel">⚖</span>문장 경매</span></div>
+  <div class="money" id="h-money"></div>
+</header>
+
+<main class="s-wrap">
+  <!-- 입장 -->
+  <section id="v-login" class="s-card hide">
+    <h2 style="margin:0 0 6px">로그인</h2>
+    <p class="muted" style="margin:0 0 6px">선생님 화면의 입장 코드와 내 정보를 입력하세요.</p>
+    <label class="field"><span>입장 코드 (4자리)</span>
+      <input type="text" id="code-in" inputmode="numeric" maxlength="4" placeholder="예: 4821" style="font-size:24px;text-align:center;letter-spacing:.2em"></label>
+    <div class="row" style="flex-wrap:nowrap">
+      <label class="field" style="flex:1"><span>학년</span>
+        <select id="in-grade"><option value="">선택</option><option value="2">2학년</option><option value="3">3학년</option></select></label>
+      <label class="field" style="flex:1"><span>반</span>
+        <select id="in-cls"><option value="">선택</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label>
+      <label class="field" style="flex:1"><span>번호</span>
+        <select id="in-no"><option value="">선택</option></select></label>
+    </div>
+    <label class="field"><span>이름</span>
+      <input type="text" id="in-name" maxlength="10" autocomplete="off" placeholder="예: 홍길동"></label>
+    <button class="btn primary big" id="login-go" style="width:100%;margin-top:6px">접속하기</button>
+    <p class="muted" style="font-size:13px;margin:10px 0 0">이름은 선생님 화면의 접속 현황에만 보입니다. 다른 학생에게는 번호만 보입니다.</p>
+  </section>
+
+  <section id="v-slot" class="s-card hide">
+    <h2 style="margin:0 0 6px">우리 모둠 고르기</h2>
+    <p class="muted" style="margin:0" id="slot-who"></p>
+    <div class="slot-grid" id="slots"></div>
+    <p class="muted" style="font-size:13px;margin:10px 0 0">같은 모둠원은 모두 같은 모둠 번호를 고릅니다. 입찰은 모둠원 누구나 할 수 있으니, 경매인을 정해 한 사람만 누르세요.</p>
+  </section>
+
+  <!-- 진행 -->
+  <section id="v-main" class="hide">
+    <div class="s-card" id="main"></div>
+    <div id="tasks"></div>
+  </section>
+</main>
+
+<!-- ② 순서 경매: 아래 탭과 카드 고르기 창 -->
+<nav class="s-tabs hide" id="s-tabs">
+  <button data-tab="auction"><span class="ti">경매</span><span class="tb" id="tb-auction"></span></button>
+  <button data-tab="board"><span class="ti">순서판</span><span class="tb" id="tb-board"></span></button>
+  <button data-tab="cards"><span class="ti">우리 카드</span><span class="tb" id="tb-cards"></span></button>
+</nav>
+<div class="sheet-bg hide" id="sheet-bg"></div>
+<div class="sheet hide" id="sheet"></div>
+
+<script src="js/firebase-config.js"></script>
+<script src="js/store.js"></script>
+<script src="js/common.js"></script>
+<script src="js/student.js"></script>
+</body>
+</html>

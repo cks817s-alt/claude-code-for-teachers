@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>역사 문장 경매</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div style="background:#FFE45C;color:#1C1C1C;border-bottom:2px solid #1C1C1C;padding:12px 16px;font:700 15px/1.6 Pretendard,'Malgun Gothic',sans-serif;text-align:center">🧪 체험판 — 실제 수업과 연결되지 않고 <u>이 브라우저 안의 탭끼리만</u> 움직여요.<br>① <b>선생님 화면</b>을 새 탭으로 열어 경매장을 만들고 → ② <b>모둠으로 입장</b>을 다른 탭으로 열어 4자리 코드를 넣어 보세요. 모둠 탭을 여러 개 열면 경매를 겨뤄 볼 수 있어요. <a href="https://cks817s-alt.github.io/claude-code-for-teachers/#/subjects/his/auction" style="color:#0A6E6A">← 교과별 활용으로</a></div>
+<main class="home">
+  <div class="q-label">역사 수업 · 실시간 모둠 활동</div>
+  <h1><span style="color:var(--amber)">⚖</span> 역사 문장 경매</h1>
+  <p class="muted" style="font-size:18px">① <b>옳은 문장 경매</b>: 모둠은 예산을 받아 "옳은 해석"이라고 판단한 문장에 입찰하고, 교과서 근거를 쓰거나 틀린 문장을 바르게 고쳐 씁니다.<br>② <b>순서 경매</b>: 사건 흐름 문장 카드를 서로 사고팔아, 사건의 순서대로 가장 먼저 완성하는 모둠이 이깁니다.</p>
+  <div class="choices">
+    <a class="choice" href="student.html" target="_blank"><b>모둠으로 입장</b><span class="muted">선생님 화면의 4자리 코드를 입력합니다.</span></a>
+    <a class="choice" href="teacher.html" target="_blank"><b>선생님 화면</b><span class="muted">문장 세트를 고르고 경매장을 엽니다. TV에 띄우세요.</span></a>
+  </div>
+</main>
+<script src="js/firebase-config.js"></script>
+<script src="js/store.js"></script>
+<script src="js/common.js"></script>
+<script>Store.init().then(function () { C.modeBadge(); });</script>
+</body>
+</html>

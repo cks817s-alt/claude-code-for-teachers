@@ -281,7 +281,7 @@
     const caseById = Object.fromEntries(CASES.map((c) => [c[0], c]));
     const cardLink = (id) => { const c = CARDS.find((x) => x.id === id); return c ? `<a class="nbtn sm" href="#/card/${id}">${two(cardNo(c))}. ${esc(c.title)} →</a>` : ''; };
     const caseCard = (c) => `<article class="case" id="case-${c[0]}"><div class="case-h"><span class="ci" aria-hidden="true">${c[1]}</span><div><h3>${esc(c[2])}</h3><span class="ctag">${esc(c[3])}</span></div></div>
-        <p>${c[4]}</p><p class="ask"><span class="hand">이렇게 부탁했어요</span> ${esc(c[5])}</p><p class="learn">💡 ${c[6]}</p>${c[7] ? (c[7].startsWith('#') ? `<a class="nbtn sm see" href="${c[7]}">지금 보고 있어요 ✓ 처음 화면으로</a>` : `<a class="nbtn sm teal see" href="${esc(c[7])}" target="_blank" rel="noopener">▶ 직접 보기 ↗</a>`) : `<span class="nolink">🔒 공개 주소가 없는 자료예요 (학생 기록·업무 파일 등)</span>`}</article>`;
+        <p>${c[4]}</p><p class="ask"><span class="hand">이렇게 부탁했어요</span> ${esc(c[5])}</p><p class="learn">💡 ${c[6]}</p>${c[7] ? (c[7].startsWith('#') ? `<a class="nbtn sm see" href="${c[7]}">지금 보고 있어요 ✓ 처음 화면으로</a>` : (c[7].startsWith('demo/') ? `<a class="nbtn sm teal see" href="${esc(c[7])}" target="_blank" rel="noopener">🧪 체험판 해 보기 ↗</a>` : `<a class="nbtn sm teal see" href="${esc(c[7])}" target="_blank" rel="noopener">▶ 직접 보기 ↗</a>`)) : `<span class="nolink">🔒 공개 주소가 없는 자료예요 (학생 기록·업무 파일 등)</span>`}</article>`;
     view.innerHTML = `${pageHead('우리 교과에서는?', '교과별 활용 아이디어', '클로드 코드를 <b>왜</b> 쓰면 좋은지, <b>어떻게</b> 시작하는지, 그리고 <b>국어부터 기술·가정까지</b> 수업과 업무에서 쓸 수 있는 예시를 모았어요. 요청은 복사해서 클로드 코드에 그대로 붙여 넣어 보세요.', 'think', '우리 교과는 뭘 만들까?')}
       <h2 class="sec-h"><span class="hl">왜</span> 써야 하나요?</h2>
       <div class="why4">${(window.WHY_USE || []).map(([e, t, d], i) => `<div class="sticky ${['y', 'g', 'b', 'p'][i % 4]}"><span class="e" aria-hidden="true">${e}</span><b>${esc(t)}</b><p>${d}</p></div>`).join('')}</div>
@@ -300,7 +300,7 @@
           ${cur.cases.length ? `<div><span class="hand">실제로 만들어 본 비슷한 사례</span><div class="links">${cur.cases.filter((k) => caseById[k]).map((k) => `<a class="chip" href="#/subjects/${cur.id}/${k}">${caseById[k][1]} ${esc(caseById[k][2])}</a>`).join('')}</div></div>` : ''}</div>
       </section>
       <h2 class="sec-h" id="cases"><span class="hl">실제로</span> 만들어 본 사례 <small>이 사이트를 만든 역사 교사가 클로드 코드와 함께 만든 것들</small></h2>
-      <p class="tip"><strong>🙏 둘러볼 때 부탁</strong> [직접 보기]는 <b>학생들이 실제 수업에서 쓰는 페이지</b>예요. 화면과 동작만 둘러보시고, <b>제출·투표·기록 남기기는 하지 말아 주세요.</b> 교사 화면과 학생 기록은 공개하지 않아요.</p>
+      <p class="tip"><strong>🙏 둘러볼 때 부탁</strong> [직접 보기]는 <b>학생들이 실제 수업에서 쓰는 페이지</b>예요. 화면과 동작만 둘러보시고, <b>제출·투표·기록 남기기는 하지 말아 주세요.</b> 교사 화면과 학생 기록은 공개하지 않아요. <b>[🧪 체험판 해 보기]</b>는 수업과 연결되지 않은 연습용이라 마음껏 눌러 보셔도 돼요.</p>
       <div class="cases">${CASES.map(caseCard).join('')}</div>
       <div class="tip"><strong>⚠️ 쓰기 전에 꼭</strong> 학생 <b>이름·번호·연락처</b>는 넣지 않거나 지우고 맡겨요. 교과서·사료·통계는 <b>사실인지 확인</b>하고, 그림·음악은 <b>저작권</b>이 괜찮은 것만 써요. 평가와 기록(세특 등)은 AI 초안을 <b>교사가 다시 써서</b> 완성해요. (안전 수칙 페이지 참고)</div>`;
   }
